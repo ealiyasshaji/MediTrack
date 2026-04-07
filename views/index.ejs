@@ -1,0 +1,65 @@
+<%- include('partials/header', { title: 'Dashboard' }) %>
+
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Dashboard</h1>
+    <p class="page-sub">System overview & recent activity</p>
+  </div>
+</div>
+
+<div class="stat-grid">
+  <div class="stat-card stat-blue">
+    <div class="stat-icon">👤</div>
+    <div class="stat-value"><%= patients %></div>
+    <div class="stat-label">Patients</div>
+    <a href="/patients/new" class="stat-action">+ Add Patient</a>
+  </div>
+  <div class="stat-card stat-green">
+    <div class="stat-icon">🩺</div>
+    <div class="stat-value"><%= doctors %></div>
+    <div class="stat-label">Doctors</div>
+    <a href="/doctors/new" class="stat-action">+ Add Doctor</a>
+  </div>
+  <div class="stat-card stat-amber">
+    <div class="stat-icon">📅</div>
+    <div class="stat-value"><%= appointments %></div>
+    <div class="stat-label">Appointments</div>
+    <a href="/appointments/new" class="stat-action">+ Book</a>
+  </div>
+  <div class="stat-card stat-rose">
+    <div class="stat-icon">💊</div>
+    <div class="stat-value"><%= prescriptions %></div>
+    <div class="stat-label">Prescriptions</div>
+    <a href="/prescriptions/new" class="stat-action">+ New Rx</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <h2 class="card-title">Recent Appointments</h2>
+    <a href="/appointments" class="btn btn-ghost">View all →</a>
+  </div>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>#</th><th>Patient</th><th>Doctor</th><th>Date & Time</th><th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% recent.forEach(a => { %>
+      <tr>
+        <td class="muted">#<%= a.appointment_id %></td>
+        <td><strong><%= a.patient %></strong></td>
+        <td><%= a.doctor %></td>
+        <td><%= new Date(a.appointment_date).toLocaleString('en-IN') %></td>
+        <td><span class="badge badge-<%= a.status.toLowerCase() %>"><%= a.status %></span></td>
+      </tr>
+      <% }) %>
+      <% if (!recent.length) { %>
+      <tr><td colspan="5" class="empty">No appointments yet.</td></tr>
+      <% } %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('partials/footer') %>

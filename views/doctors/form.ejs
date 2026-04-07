@@ -1,0 +1,49 @@
+<%- include('../partials/header', { title: doctor ? 'Edit Doctor' : 'New Doctor' }) %>
+
+<div class="page-header">
+  <div>
+    <h1 class="page-title"><%= doctor ? 'Edit Doctor' : 'New Doctor' %></h1>
+  </div>
+  <a href="/doctors" class="btn btn-ghost">← Back</a>
+</div>
+
+<% if (error) { %><div class="alert alert-error">⚠️ <%= error %></div><% } %>
+
+<div class="card form-card">
+  <form method="POST"
+        action="<%= doctor ? '/doctors/' + doctor.doctor_id + '?_method=PUT' : '/doctors' %>">
+    <div class="form-grid">
+      <div class="field">
+        <label>Full Name *</label>
+        <input class="input" type="text" name="name" required
+               value="<%= doctor ? doctor.name : '' %>" placeholder="Dr. Full Name"/>
+      </div>
+      <div class="field">
+        <label>Specialization *</label>
+        <input class="input" type="text" name="specialization" required
+               value="<%= doctor ? doctor.specialization : '' %>" placeholder="e.g. Cardiology"/>
+      </div>
+      <div class="field">
+        <label>Phone *</label>
+        <input class="input" type="tel" name="phone" required
+               value="<%= doctor ? doctor.phone : '' %>"/>
+      </div>
+      <div class="field">
+        <label>Email *</label>
+        <input class="input" type="email" name="email" required
+               value="<%= doctor ? doctor.email : '' %>"/>
+      </div>
+      <div class="field">
+        <label>Years of Experience *</label>
+        <input class="input" type="number" name="experience_yrs" min="0" required
+               value="<%= doctor ? doctor.experience_yrs : '' %>"/>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary"><%= doctor ? 'Update Doctor' : 'Add Doctor' %></button>
+      <a href="/doctors" class="btn btn-ghost">Cancel</a>
+    </div>
+  </form>
+</div>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,73 @@
+<%- include('../partials/header', { title: patient ? 'Edit Patient' : 'New Patient' }) %>
+
+<div class="page-header">
+  <div>
+    <h1 class="page-title"><%= patient ? 'Edit Patient' : 'New Patient' %></h1>
+    <p class="page-sub"><%= patient ? 'Update patient record' : 'Register a new patient' %></p>
+  </div>
+  <a href="/patients" class="btn btn-ghost">← Back</a>
+</div>
+
+<% if (error) { %>
+<div class="alert alert-error">⚠️ <%= error %></div>
+<% } %>
+
+<div class="card form-card">
+  <form method="POST"
+        action="<%= patient ? '/patients/' + patient.patient_id + '?_method=PUT' : '/patients' %>">
+
+    <div class="form-grid">
+      <div class="field">
+        <label>Full Name *</label>
+        <input class="input" type="text" name="name" required
+               value="<%= patient ? patient.name : '' %>" placeholder="e.g. Rajesh Babu"/>
+      </div>
+      <div class="field">
+        <label>Date of Birth *</label>
+        <input class="input" type="date" name="dob" required
+               value="<%= patient ? (patient.dob instanceof Date ? patient.dob.toISOString().split('T')[0] : patient.dob) : '' %>"/>
+      </div>
+      <div class="field">
+        <label>Gender *</label>
+        <select class="input" name="gender" required>
+          <option value="">Select…</option>
+          <% ['Male','Female','Other'].forEach(g => { %>
+          <option value="<%= g %>" <%= patient && patient.gender === g ? 'selected' : '' %>><%= g %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="field">
+        <label>Blood Group *</label>
+        <select class="input" name="blood_group" required>
+          <option value="">Select…</option>
+          <% ['A+','A-','B+','B-','AB+','AB-','O+','O-'].forEach(bg => { %>
+          <option value="<%= bg %>" <%= patient && patient.blood_group === bg ? 'selected' : '' %>><%= bg %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="field">
+        <label>Phone *</label>
+        <input class="input" type="tel" name="phone" required
+               value="<%= patient ? patient.phone : '' %>" placeholder="10-digit mobile"/>
+      </div>
+      <div class="field">
+        <label>Email</label>
+        <input class="input" type="email" name="email"
+               value="<%= patient ? (patient.email || '') : '' %>" placeholder="optional"/>
+      </div>
+      <div class="field field-full">
+        <label>Address</label>
+        <textarea class="input" name="address" rows="2" placeholder="Full address…"><%= patient ? (patient.address || '') : '' %></textarea>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">
+        <%= patient ? 'Update Patient' : 'Register Patient' %>
+      </button>
+      <a href="/patients" class="btn btn-ghost">Cancel</a>
+    </div>
+  </form>
+</div>
+
+<%- include('../partials/footer') %>

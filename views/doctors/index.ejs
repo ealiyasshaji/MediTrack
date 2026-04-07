@@ -1,0 +1,44 @@
+<%- include('../partials/header', { title: 'Doctors' }) %>
+
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Doctors</h1>
+    <p class="page-sub"><%= doctors.length %> doctor(s) registered</p>
+  </div>
+  <a href="/doctors/new" class="btn btn-primary">+ Add Doctor</a>
+</div>
+
+<div class="card">
+  <table class="table">
+    <thead>
+      <tr><th>ID</th><th>Name</th><th>Specialization</th><th>Experience</th><th>Phone</th><th>Appointments</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      <% doctors.forEach(d => { %>
+      <tr>
+        <td class="muted">#<%= d.doctor_id %></td>
+        <td><strong><%= d.doctor_name %></strong></td>
+        <td><span class="tag"><%= d.specialization %></span></td>
+        <td><%= d.experience_yrs %> yrs</td>
+        <td><%= d.phone || '—' %></td>
+        <td>
+          <span class="chip chip-green"><%= d.completed %> done</span>
+          <span class="chip chip-amber"><%= d.scheduled %> upcoming</span>
+        </td>
+        <td class="actions">
+          <a href="/doctors/<%= d.doctor_id %>/edit" class="btn-icon" title="Edit">✏️</a>
+          <form method="POST" action="/doctors/<%= d.doctor_id %>?_method=DELETE" style="display:inline"
+                onsubmit="return confirm('Delete Dr. <%= d.doctor_name %>?')">
+            <button class="btn-icon btn-danger" title="Delete">🗑</button>
+          </form>
+        </td>
+      </tr>
+      <% }) %>
+      <% if (!doctors.length) { %>
+      <tr><td colspan="7" class="empty">No doctors found.</td></tr>
+      <% } %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../partials/footer') %>

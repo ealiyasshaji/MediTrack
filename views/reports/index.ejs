@@ -1,0 +1,139 @@
+<%- include('../partials/header', { title: 'Reports' }) %>
+
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Reports & Analytics</h1>
+    <p class="page-sub">Aggregate summaries · Views · Audit Log</p>
+  </div>
+</div>
+
+<!-- Appointment Status Summary -->
+<div class="report-grid">
+  <div class="card">
+    <div class="card-header"><h2 class="card-title">Appointments by Status</h2></div>
+    <table class="table">
+      <thead><tr><th>Status</th><th>Total</th><th>Visual</th></tr></thead>
+      <tbody>
+        <% const totalAppts = statusSummary.reduce((s,r)=>s+r.total,0); %>
+        <% statusSummary.forEach(r => { %>
+        <tr>
+          <td><span class="badge badge-<%= r.status.toLowerCase() %>"><%= r.status %></span></td>
+          <td><strong><%= r.total %></strong></td>
+          <td>
+            <div class="bar-wrap">
+              <div class="bar bar-<%= r.status.toLowerCase() %>"
+                   style="width:<%= Math.round(r.total/totalAppts*100) %>%"></div>
+              <span><%= Math.round(r.total/totalAppts*100) %>%</span>
+            </div>
+          </td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><h2 class="card-title">Blood Group Distribution</h2></div>
+    <table class="table">
+      <thead><tr><th>Blood Group</th><th>Patients</th></tr></thead>
+      <tbody>
+        <% bloodGroups.forEach(b => { %>
+        <tr>
+          <td><span class="badge badge-blood"><%= b.blood_group %></span></td>
+          <td><strong><%= b.total %></strong></td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Doctor Workload (from VIEW) -->
+<div class="card">
+  <div class="card-header">
+    <h2 class="card-title">Doctor Workload <span class="view-label">VIEW: vw_doctor_workload</span></h2>
+  </div>
+  <table class="table">
+    <thead>
+      <tr><th>Doctor</th><th>Specialization</th><th>Total</th><th>Completed</th><th>Scheduled</th><th>Cancelled</th></tr>
+    </thead>
+    <tbody>
+      <% doctorWorkload.forEach(d => { %>
+      <tr>
+        <td><strong><%= d.doctor_name %></strong></td>
+        <td><span class="tag"><%= d.specialization %></span></td>
+        <td><strong><%= d.total_appointments %></strong></td>
+        <td><span class="chip chip-green"><%= d.completed %></span></td>
+        <td><span class="chip chip-amber"><%= d.scheduled %></span></td>
+        <td><span class="chip chip-red"><%= d.cancelled %></span></td>
+      </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<!-- Monthly Trend -->
+<div class="report-grid">
+  <div class="card">
+    <div class="card-header"><h2 class="card-title">Monthly Appointments</h2></div>
+    <table class="table">
+      <thead><tr><th>Month</th><th>Appointments</th></tr></thead>
+      <tbody>
+        <% monthlyTrend.forEach(m => { %>
+        <tr>
+          <td><%= m.month %></td>
+          <td>
+            <div class="bar-wrap">
+              <div class="bar bar-scheduled"
+                   style="width:<%= Math.min(m.total*6,100) %>%"></div>
+              <span><%= m.total %></span>
+            </div>
+          </td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><h2 class="card-title">Top Specializations</h2></div>
+    <table class="table">
+      <thead><tr><th>Specialization</th><th>Appointments</th></tr></thead>
+      <tbody>
+        <% specializations.forEach(s => { %>
+        <tr>
+          <td><span class="tag"><%= s.specialization %></span></td>
+          <td><strong><%= s.total %></strong></td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Audit Log (Trigger output) -->
+<div class="card">
+  <div class="card-header">
+    <h2 class="card-title">Appointment Audit Log <span class="view-label">TRIGGER: trg_appointment_status_audit</span></h2>
+  </div>
+  <table class="table">
+    <thead><tr><th>Appointment</th><th>Patient</th><th>Doctor</th><th>Old Status</th><th>New Status</th><th>Changed At</th></tr></thead>
+    <tbody>
+      <% auditLog.forEach(a => { %>
+      <tr>
+        <td class="muted">#<%= a.appointment_id %></td>
+        <td><%= a.patient_name %></td>
+        <td><%= a.doctor_name %></td>
+        <td><span class="badge badge-<%= a.old_status.toLowerCase() %>"><%= a.old_status %></span></td>
+        <td><span class="badge badge-<%= a.new_status.toLowerCase() %>"><%= a.new_status %></span></td>
+        <td><%= new Date(a.changed_at).toLocaleString('en-IN') %></td>
+      </tr>
+      <% }) %>
+      <% if (!auditLog.length) { %>
+      <tr><td colspan="6" class="empty">No audit entries yet. Update an appointment status to see logs here.</td></tr>
+      <% } %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,71 @@
+<%- include('../partials/header', { title: appointment ? 'Edit Appointment' : 'Book Appointment' }) %>
+
+<div class="page-header">
+  <div>
+    <h1 class="page-title"><%= appointment ? 'Edit Appointment' : 'Book Appointment' %></h1>
+  </div>
+  <a href="/appointments" class="btn btn-ghost">← Back</a>
+</div>
+
+<% if (error) { %><div class="alert alert-error">⚠️ <%= error %></div><% } %>
+
+<div class="card form-card">
+  <form method="POST"
+        action="<%= appointment ? '/appointments/' + appointment.appointment_id + '?_method=PUT' : '/appointments' %>">
+    <div class="form-grid">
+      <div class="field">
+        <label>Patient *</label>
+        <select class="input" name="patient_id" required>
+          <option value="">Select patient…</option>
+          <% patients.forEach(p => { %>
+          <option value="<%= p.patient_id %>"
+            <%= appointment && appointment.patient_id == p.patient_id ? 'selected' : '' %>>
+            <%= p.name %>
+          </option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="field">
+        <label>Doctor *</label>
+        <select class="input" name="doctor_id" required>
+          <option value="">Select doctor…</option>
+          <% doctors.forEach(d => { %>
+          <option value="<%= d.doctor_id %>"
+            <%= appointment && appointment.doctor_id == d.doctor_id ? 'selected' : '' %>>
+            <%= d.name %> — <%= d.specialization %>
+          </option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="field">
+        <label>Date & Time *</label>
+        <input class="input" type="datetime-local" name="appointment_date" required
+               value="<%= appointment ? (appointment.appointment_date instanceof Date ? appointment.appointment_date.toISOString().slice(0,16) : String(appointment.appointment_date).slice(0,16)) : '' %>"/>
+      </div>
+      <% if (appointment) { %>
+      <div class="field">
+        <label>Status</label>
+        <select class="input" name="status">
+          <% ['Scheduled','Completed','Cancelled'].forEach(s => { %>
+          <option value="<%= s %>" <%= appointment.status === s ? 'selected' : '' %>><%= s %></option>
+          <% }) %>
+        </select>
+      </div>
+      <% } %>
+      <div class="field field-full">
+        <label>Reason for Visit</label>
+        <input class="input" type="text" name="reason"
+               value="<%= appointment ? (appointment.reason || '') : '' %>"
+               placeholder="Brief reason…"/>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">
+        <%= appointment ? 'Update Appointment' : 'Book Appointment' %>
+      </button>
+      <a href="/appointments" class="btn btn-ghost">Cancel</a>
+    </div>
+  </form>
+</div>
+
+<%- include('../partials/footer') %>

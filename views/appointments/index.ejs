@@ -1,0 +1,51 @@
+<%- include('../partials/header', { title: 'Appointments' }) %>
+
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Appointments</h1>
+    <p class="page-sub"><%= appointments.length %> record(s)</p>
+  </div>
+  <a href="/appointments/new" class="btn btn-primary">+ Book Appointment</a>
+</div>
+
+<div class="card">
+  <div class="filter-bar">
+    <% ['','Scheduled','Completed','Cancelled'].forEach(s => { %>
+    <a href="/appointments<%= s ? '?status='+s : '' %>"
+       class="filter-chip <%= status === s ? 'active' : '' %>">
+      <%= s || 'All' %>
+    </a>
+    <% }) %>
+  </div>
+
+  <table class="table">
+    <thead>
+      <tr><th>#</th><th>Patient</th><th>Doctor</th><th>Specialization</th><th>Date & Time</th><th>Reason</th><th>Status</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      <% appointments.forEach(a => { %>
+      <tr>
+        <td class="muted">#<%= a.appointment_id %></td>
+        <td><strong><%= a.patient_name %></strong><br><small class="muted"><%= a.blood_group %></small></td>
+        <td><%= a.doctor_name %></td>
+        <td><span class="tag"><%= a.specialization %></span></td>
+        <td><%= new Date(a.appointment_date).toLocaleString('en-IN') %></td>
+        <td><%= a.reason || '—' %></td>
+        <td><span class="badge badge-<%= a.status.toLowerCase() %>"><%= a.status %></span></td>
+        <td class="actions">
+          <a href="/appointments/<%= a.appointment_id %>/edit" class="btn-icon" title="Edit">✏️</a>
+          <form method="POST" action="/appointments/<%= a.appointment_id %>?_method=DELETE"
+                style="display:inline" onsubmit="return confirm('Delete this appointment?')">
+            <button class="btn-icon btn-danger" title="Delete">🗑</button>
+          </form>
+        </td>
+      </tr>
+      <% }) %>
+      <% if (!appointments.length) { %>
+      <tr><td colspan="8" class="empty">No appointments found.</td></tr>
+      <% } %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../partials/footer') %>

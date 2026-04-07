@@ -1,0 +1,63 @@
+<%- include('../partials/header', { title: 'New Prescription' }) %>
+
+<div class="page-header">
+  <div>
+    <h1 class="page-title">New Prescription</h1>
+    <p class="page-sub">Issue a prescription for a completed/scheduled appointment</p>
+  </div>
+  <a href="/prescriptions" class="btn btn-ghost">← Back</a>
+</div>
+
+<% if (error) { %><div class="alert alert-error">⚠️ <%= error %></div><% } %>
+
+<div class="card form-card">
+  <form method="POST" action="/prescriptions">
+    <div class="form-grid">
+      <div class="field field-full">
+        <label>Appointment *</label>
+        <select class="input" name="appointment_id" required>
+          <option value="">Select appointment…</option>
+          <% appointments.forEach(a => { %>
+          <option value="<%= a.appointment_id %>"
+            <%= prescription && prescription.appointment_id == a.appointment_id ? 'selected' : '' %>>
+            #<%= a.appointment_id %> — <%= a.patient_name %> with <%= a.doctor_name %>
+            (<%= new Date(a.appointment_date).toLocaleDateString('en-IN') %>) — <%= a.reason || 'No reason' %>
+          </option>
+          <% }) %>
+        </select>
+        <% if (!appointments.length) { %>
+        <small class="hint">No unresolved scheduled appointments. Book an appointment first.</small>
+        <% } %>
+      </div>
+      <div class="field field-full">
+        <label>Diagnosis *</label>
+        <input class="input" type="text" name="diagnosis" required
+               value="<%= prescription ? prescription.diagnosis : '' %>"
+               placeholder="e.g. Type-2 Diabetes"/>
+      </div>
+      <div class="field field-full">
+        <label>Medicine(s) *</label>
+        <input class="input" type="text" name="medicine" required
+               value="<%= prescription ? prescription.medicine : '' %>"
+               placeholder="e.g. Metformin, Glipizide"/>
+      </div>
+      <div class="field field-full">
+        <label>Dosage *</label>
+        <input class="input" type="text" name="dosage" required
+               value="<%= prescription ? prescription.dosage : '' %>"
+               placeholder="e.g. 500mg BD, 5mg OD"/>
+      </div>
+      <div class="field field-full">
+        <label>Notes</label>
+        <textarea class="input" name="notes" rows="2"
+                  placeholder="Additional instructions…"><%= prescription ? (prescription.notes || '') : '' %></textarea>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">Issue Prescription</button>
+      <a href="/prescriptions" class="btn btn-ghost">Cancel</a>
+    </div>
+  </form>
+</div>
+
+<%- include('../partials/footer') %>

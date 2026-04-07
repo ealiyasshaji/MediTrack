@@ -1,0 +1,42 @@
+<%- include('../partials/header', { title: 'Prescriptions' }) %>
+
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Prescriptions</h1>
+    <p class="page-sub"><%= prescriptions.length %> record(s)</p>
+  </div>
+  <a href="/prescriptions/new" class="btn btn-primary">+ New Prescription</a>
+</div>
+
+<div class="card">
+  <table class="table">
+    <thead>
+      <tr><th>#</th><th>Patient</th><th>Doctor</th><th>Date</th><th>Diagnosis</th><th>Medicine</th><th>Dosage</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      <% prescriptions.forEach(p => { %>
+      <tr>
+        <td class="muted">#<%= p.prescription_id %></td>
+        <td><strong><%= p.patient_name %></strong></td>
+        <td><%= p.doctor_name %></td>
+        <td><%= new Date(p.appointment_date).toLocaleDateString('en-IN') %></td>
+        <td><%= p.diagnosis %></td>
+        <td><%= p.medicine %></td>
+        <td><small><%= p.dosage %></small></td>
+        <td class="actions">
+          <a href="/prescriptions/<%= p.prescription_id %>/edit" class="btn-icon" title="Edit">✏️</a>
+          <form method="POST" action="/prescriptions/<%= p.prescription_id %>?_method=DELETE"
+                style="display:inline" onsubmit="return confirm('Delete this prescription?')">
+            <button class="btn-icon btn-danger" title="Delete">🗑</button>
+          </form>
+        </td>
+      </tr>
+      <% }) %>
+      <% if (!prescriptions.length) { %>
+      <tr><td colspan="8" class="empty">No prescriptions found.</td></tr>
+      <% } %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../partials/footer') %>

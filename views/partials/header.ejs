@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title><%= typeof title !== 'undefined' ? title + ' — ' : '' %>MediTrack</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css"/>
+</head>
+<body>
+
+<nav class="sidebar">
+  <div class="sidebar-brand">
+    <span class="brand-icon">✚</span>
+    <span class="brand-name">MediTrack</span>
+  </div>
+
+  <% if (user) { %>
+  <div class="sidebar-user">
+    <div class="sidebar-user-avatar"><%= user.display_name.charAt(0).toUpperCase() %></div>
+    <div>
+      <div class="sidebar-user-name"><%= user.display_name %></div>
+      <div class="sidebar-user-role sidebar-role-<%= user.role %>"><%= user.role %></div>
+    </div>
+  </div>
+  <% } %>
+
+  <ul class="nav-links">
+    <li><a href="/"              class="nav-link"><span>⊞</span> Dashboard</a></li>
+    <% if (user && (user.role === 'admin' || user.role === 'doctor')) { %>
+    <li><a href="/patients"      class="nav-link"><span>👤</span> Patients</a></li>
+    <% } %>
+    <% if (user && user.role === 'admin') { %>
+    <li><a href="/doctors"       class="nav-link"><span>🩺</span> Doctors</a></li>
+    <% } %>
+    <li><a href="/appointments"  class="nav-link"><span>📅</span> Appointments</a></li>
+    <% if (user && (user.role === 'admin' || user.role === 'doctor')) { %>
+    <li><a href="/prescriptions" class="nav-link"><span>💊</span> Prescriptions</a></li>
+    <% } %>
+    <% if (user && user.role === 'admin') { %>
+    <li><a href="/reports"       class="nav-link"><span>📊</span> Reports</a></li>
+    <% } %>
+  </ul>
+
+  <div class="sidebar-logout">
+    <form method="POST" action="/auth/logout">
+      <button type="submit" class="logout-btn">⏻ Sign Out</button>
+    </form>
+  </div>
+</nav>
+
+<main class="main-content">

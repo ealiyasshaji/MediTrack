@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MediTrack — Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css"/>
+</head>
+<body class="auth-body">
+
+<div class="auth-bg">
+  <div class="auth-glow auth-glow-1"></div>
+  <div class="auth-glow auth-glow-2"></div>
+  <div class="auth-glow auth-glow-3"></div>
+</div>
+
+<div class="auth-select-wrap">
+  <div class="auth-logo">
+    <span class="auth-logo-icon">✚</span>
+    <span class="auth-logo-name">MediTrack</span>
+  </div>
+  <h1 class="auth-select-title">Who are you?</h1>
+  <p class="auth-select-sub">Choose your role to continue</p>
+
+  <div class="role-cards">
+    <a href="/auth/login/admin" class="role-card role-admin">
+      <div class="role-icon">🛡️</div>
+      <div class="role-label">Admin</div>
+      <div class="role-desc">Full system access & reports</div>
+      <div class="role-arrow">→</div>
+    </a>
+    <a href="/auth/login/doctor" class="role-card role-doctor">
+      <div class="role-icon">🩺</div>
+      <div class="role-label">Doctor</div>
+      <div class="role-desc">Manage patients & prescriptions</div>
+      <div class="role-arrow">→</div>
+    </a>
+    <a href="/auth/login/patient" class="role-card role-patient">
+      <div class="role-icon">👤</div>
+      <div class="role-label">Patient</div>
+      <div class="role-desc">View appointments & records</div>
+      <div class="role-arrow">→</div>
+    </a>
+  </div>
+</div>
+
+</body>
+</html>

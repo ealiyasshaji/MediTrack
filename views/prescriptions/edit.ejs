@@ -1,0 +1,40 @@
+<%- include('../partials/header', { title: 'Edit Prescription' }) %>
+
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Edit Prescription</h1>
+    <p class="page-sub"><%= prescription.patient_name %> · <%= new Date(prescription.appointment_date).toLocaleDateString('en-IN') %></p>
+  </div>
+  <a href="/prescriptions" class="btn btn-ghost">← Back</a>
+</div>
+
+<% if (error) { %><div class="alert alert-error">⚠️ <%= error %></div><% } %>
+
+<div class="card form-card">
+  <form method="POST" action="/prescriptions/<%= prescription.prescription_id %>?_method=PUT">
+    <div class="form-grid">
+      <div class="field field-full">
+        <label>Diagnosis *</label>
+        <input class="input" type="text" name="diagnosis" required value="<%= prescription.diagnosis %>"/>
+      </div>
+      <div class="field field-full">
+        <label>Medicine(s) *</label>
+        <input class="input" type="text" name="medicine" required value="<%= prescription.medicine %>"/>
+      </div>
+      <div class="field field-full">
+        <label>Dosage *</label>
+        <input class="input" type="text" name="dosage" required value="<%= prescription.dosage %>"/>
+      </div>
+      <div class="field field-full">
+        <label>Notes</label>
+        <textarea class="input" name="notes" rows="2"><%= prescription.notes || '' %></textarea>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">Update Prescription</button>
+      <a href="/prescriptions" class="btn btn-ghost">Cancel</a>
+    </div>
+  </form>
+</div>
+
+<%- include('../partials/footer') %>

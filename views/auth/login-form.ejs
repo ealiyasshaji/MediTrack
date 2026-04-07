@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MediTrack — <%= role.charAt(0).toUpperCase()+role.slice(1) %> Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css"/>
+</head>
+<body class="auth-body">
+
+<div class="auth-bg">
+  <div class="auth-glow auth-glow-1"></div>
+  <div class="auth-glow auth-glow-2"></div>
+  <div class="auth-glow auth-glow-3"></div>
+</div>
+
+<div class="auth-form-wrap">
+  <a href="/auth/login" class="auth-back">← Back</a>
+
+  <div class="auth-logo">
+    <span class="auth-logo-icon">✚</span>
+    <span class="auth-logo-name">MediTrack</span>
+  </div>
+
+  <div class="auth-role-badge auth-role-badge-<%= role %>">
+    <% if(role==='admin')   { %>🛡️ Admin Portal<% } %>
+    <% if(role==='doctor')  { %>🩺 Doctor Portal<% } %>
+    <% if(role==='patient') { %>👤 Patient Portal<% } %>
+  </div>
+
+  <h1 class="auth-form-title">Welcome back</h1>
+  <p class="auth-form-sub">Sign in to your <%= role %> account</p>
+
+  <% if(error) { %>
+  <div class="auth-error">⚠️ <%= error %></div>
+  <% } %>
+
+  <form method="POST" action="/auth/login/<%= role %>" class="auth-form">
+    <div class="auth-field">
+      <label>Username</label>
+      <input type="text" name="username" class="auth-input" placeholder="Enter your username" required autofocus value="<%= typeof username !== 'undefined' ? username : '' %>"/>
+    </div>
+    <div class="auth-field">
+      <label>Password</label>
+      <input type="password" name="password" class="auth-input" placeholder="Enter your password" required/>
+    </div>
+    <button type="submit" class="auth-submit auth-submit-<%= role %>">
+      Sign In as <%= role.charAt(0).toUpperCase()+role.slice(1) %>
+    </button>
+  </form>
+
+  <div class="auth-hint">
+    <% if(role==='admin')   { %>Default: <code>admin</code> / <code>password123</code><% } %>
+    <% if(role==='doctor')  { %>e.g. <code>dr.arun</code> / <code>password123</code><% } %>
+    <% if(role==='patient') { %>e.g. <code>rajesh.babu</code> / <code>password123</code><% } %>
+  </div>
+</div>
+
+</body>
+</html>
